@@ -7,23 +7,23 @@
   <link rel="icon" type="image/png" href="icon0.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@800;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
   <script src="./bundle.js"></script>
   <style>
     :root {
-      --bg-dark: #070913;
-      --bg-card: rgba(15, 23, 42, 0.85);
-      --bg-terminal: #090d16;
+      --bg-dark: #080a14;
+      --bg-card: #0e1424;
+      --bg-terminal: #070913;
       --primary: #00f0ff;
       --primary-glow: rgba(0, 240, 255, 0.35);
-      --secondary: #7928ca;
-      --accent: #ff0080;
-      --success: #00ff88;
-      --warning: #ffb703;
-      --danger: #ff3366;
-      --text-main: #f1f5f9;
+      --secondary: #8b5cf6;
+      --accent: #ec4899;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --text-main: #f8fafc;
       --text-muted: #94a3b8;
-      --border-color: rgba(0, 240, 255, 0.2);
+      --border-color: rgba(0, 240, 255, 0.25);
     }
 
     * {
@@ -35,156 +35,47 @@
     body {
       background-color: var(--bg-dark);
       background-image: 
-        radial-gradient(circle at 20% 20%, rgba(121, 40, 202, 0.25) 0%, transparent 50%),
-        radial-gradient(circle at 80% 80%, rgba(0, 240, 255, 0.15) 0%, transparent 45%),
-        radial-gradient(circle at 50% 50%, rgba(255, 0, 128, 0.1) 0%, transparent 40%),
-        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+        radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.18) 0%, transparent 60%),
+        radial-gradient(circle at 85% 95%, rgba(0, 240, 255, 0.12) 0%, transparent 50%);
       color: var(--text-main);
       font-family: 'Rajdhani', 'Segoe UI', system-ui, -apple-system, sans-serif;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 24px 16px;
+      justify-content: flex-start;
+      padding: 24px 20px;
       overflow-x: hidden;
     }
 
+    /* Stretched full width container */
     .main-wrapper {
       width: 100%;
-      max-width: 95%;
+      max-width: 1050px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 20px;
+      align-items: stretch;
+      gap: 18px;
       z-index: 10;
     }
 
-    /* 2-Column Split Grid */
-    .layout-grid {
-      width: 100%;
-      display: grid;
-      grid-template-columns: 360px 1fr;
-      gap: 24px;
-      align-items: stretch;
-    }
-
     /* ============================================================ */
-    /* LEFT COLUMN: Unified Card (Logo + Avatar in ONE Frame)       */
+    /* HEADER CARD: Big distinctive LET'S PLAY + Details           */
     /* ============================================================ */
-    .left-col {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .left-unified-card {
-      background: var(--bg-card);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border-color);
-      border-radius: 20px;
-      padding: 16px;
-      text-align: center;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 25px var(--primary-glow);
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      height: 100%;
-    }
-
-    .left-unified-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, #00f0ff, #7928ca, #ff0080, #00f0ff);
-      background-size: 200% 100%;
-      animation: gradientShift 4s linear infinite;
-    }
-
-    @keyframes gradientShift {
-      0% { background-position: 0% 0%; }
-      100% { background-position: 200% 0%; }
-    }
-
-    .logo-box {
-      width: 100%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 6px 0;
-    }
-
-    .logo-img {
-      width: 220px;
-      height: auto;
-      max-width: 100%;
-      object-fit: contain;
-      mix-blend-mode: screen;
-      filter: drop-shadow(0 0 20px rgba(0, 240, 255, 0.5)) drop-shadow(0 0 35px rgba(255, 0, 128, 0.35));
-      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    }
-
-    .logo-img:hover {
-      transform: scale(1.03);
-    }
-
-    .avatar-wrapper {
-      width: 100%;
-      position: relative;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid rgba(0, 240, 255, 0.25);
-      box-shadow: 0 0 20px rgba(0, 240, 255, 0.15);
-      flex: 1;
-      display: flex;
-    }
-
-    .avatar-img {
-      width: 100%;
-      height: 100%;
-      max-height: 520px;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.4s ease;
-    }
-
-    .avatar-img:hover {
-      transform: scale(1.02);
-    }
-
-    /* ============================================================ */
-    /* RIGHT COLUMN: Info, Launch Button, Console Logs, Footer      */
-    /* ============================================================ */
-    .right-col {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      justify-content: flex-start;
-    }
-
     .header-card {
+      width: 100%;
       background: var(--bg-card);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border-color);
       border-radius: 20px;
-      padding: 24px;
+      padding: 30px 24px;
       text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 25px var(--primary-glow);
+      position: relative;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 25px var(--primary-glow);
-      position: relative;
-      overflow: hidden;
     }
 
     .header-card::before {
@@ -194,29 +85,29 @@
       left: 0;
       right: 0;
       height: 3px;
-      background: linear-gradient(90deg, #00f0ff, #7928ca, #ff0080, #00f0ff);
-      background-size: 200% 100%;
-      animation: gradientShift 4s linear infinite;
+      background: linear-gradient(90deg, #00f0ff, #8b5cf6, #ec4899, #00f0ff);
     }
 
+    /* Distinctive, Large & Clear LET'S PLAY Typography */
     .brand-title {
-      font-family: 'Orbitron', 'Segoe UI', sans-serif;
-      font-size: 42px;
+      font-family: 'Impact', 'Orbitron', 'Arial Black', sans-serif;
+      font-size: 58px;
       font-weight: 900;
-      letter-spacing: 2px;
+      letter-spacing: 4px;
       text-transform: uppercase;
-      background: linear-gradient(135deg, #ffffff 0%, #00f0ff 45%, #b34eff 80%, #ff0080 100%);
+      background: linear-gradient(135deg, #ffffff 0%, #00f0ff 45%, #c084fc 75%, #ff007f 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin-bottom: 6px;
-      text-shadow: 0 0 30px rgba(0, 240, 255, 0.3);
+      margin-bottom: 8px;
+      line-height: 1.1;
+      text-shadow: 0 0 35px rgba(0, 240, 255, 0.45);
     }
 
     .brand-subtitle {
-      font-size: 18px;
+      font-size: 20px;
       font-weight: 600;
       color: var(--text-muted);
-      letter-spacing: 1px;
+      letter-spacing: 1.5px;
       margin-bottom: 16px;
     }
 
@@ -225,43 +116,49 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 10px;
+      gap: 12px;
     }
 
     .badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 16px;
+      padding: 8px 18px;
       border-radius: 20px;
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 14px;
+      font-weight: 700;
       letter-spacing: 0.5px;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.1);
       color: #e2e8f0;
-      transition: all 0.2s;
+      transition: transform 0.2s ease;
+    }
+
+    .badge:hover {
+      transform: translateY(-2px);
     }
 
     .badge-primary {
       background: rgba(0, 240, 255, 0.12);
-      border-color: rgba(0, 240, 255, 0.35);
+      border-color: rgba(0, 240, 255, 0.4);
       color: var(--primary);
     }
 
     .badge-success {
-      background: rgba(0, 255, 136, 0.12);
-      border-color: rgba(0, 255, 136, 0.35);
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.4);
       color: var(--success);
     }
 
     .badge-secondary {
-      background: rgba(121, 40, 202, 0.18);
-      border-color: rgba(121, 40, 202, 0.45);
+      background: rgba(139, 92, 246, 0.15);
+      border-color: rgba(139, 92, 246, 0.4);
       color: #d8b4fe;
     }
 
-    /* Action Button Section */
+    /* ============================================================ */
+    /* LAUNCH BUTTON SECTION                                        */
+    /* ============================================================ */
     .action-container {
       width: 100%;
     }
@@ -271,53 +168,37 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 14px;
       width: 100%;
-      padding: 18px 36px;
+      padding: 20px 36px;
       font-family: 'Orbitron', sans-serif;
-      font-size: 20px;
+      font-size: 22px;
       font-weight: 800;
-      letter-spacing: 1.5px;
+      letter-spacing: 2px;
       text-transform: uppercase;
-      color: #070913;
-      background: linear-gradient(135deg, #00f0ff 0%, #00d2ff 40%, #7928ca 100%);
+      color: #060810;
+      background: linear-gradient(135deg, #00f0ff 0%, #38bdf8 35%, #8b5cf6 100%);
       border: none;
       border-radius: 16px;
       cursor: pointer;
-      box-shadow: 0 0 25px rgba(0, 240, 255, 0.45), 0 8px 20px rgba(0, 0, 0, 0.6);
-      transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      overflow: hidden;
+      box-shadow: 0 0 25px rgba(0, 240, 255, 0.4), 0 8px 20px rgba(0, 0, 0, 0.5);
+      transition: all 0.2s ease;
       user-select: none;
     }
 
-    .launch-btn::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
-      transition: left 0.6s ease;
-    }
-
-    .launch-btn:hover:not(:disabled)::before {
-      left: 100%;
-    }
-
     .launch-btn:hover:not(:disabled) {
-      transform: translateY(-3px) scale(1.01);
-      box-shadow: 0 0 35px rgba(0, 240, 255, 0.7), 0 12px 28px rgba(0, 0, 0, 0.7);
-      background: linear-gradient(135deg, #38f9d7 0%, #43e97b 0%, #00f0ff 50%, #9d4edd 100%);
-      color: #04060d;
+      transform: translateY(-2px);
+      box-shadow: 0 0 35px rgba(0, 240, 255, 0.65), 0 10px 24px rgba(0, 0, 0, 0.6);
+      background: linear-gradient(135deg, #34d399 0%, #00f0ff 50%, #a855f7 100%);
+      color: #03060c;
     }
 
     .launch-btn:active:not(:disabled) {
-      transform: translateY(1px) scale(0.99);
+      transform: translateY(1px);
     }
 
     .launch-btn:disabled {
-      background: linear-gradient(135deg, #2b3548 0%, #1e293b 100%);
+      background: linear-gradient(135deg, #242e42 0%, #171f30 100%);
       color: #64748b;
       cursor: not-allowed;
       box-shadow: none;
@@ -325,21 +206,22 @@
       transform: none;
     }
 
-    /* Terminal Console Window */
+    /* ============================================================ */
+    /* TERMINAL CONSOLE WINDOW                                      */
+    /* ============================================================ */
     .terminal-container {
       width: 100%;
-      flex: 1;
       background: var(--bg-terminal);
       border: 1px solid var(--border-color);
       border-radius: 16px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
       overflow: hidden;
       display: flex;
       flex-direction: column;
     }
 
     .terminal-header {
-      background: rgba(15, 23, 42, 0.95);
+      background: #0d1222;
       padding: 12px 18px;
       display: flex;
       align-items: center;
@@ -358,9 +240,9 @@
       border-radius: 50%;
     }
 
-    .dot-red { background: #ff5f56; }
-    .dot-yellow { background: #ffbd2e; }
-    .dot-green { background: #27c93f; }
+    .dot-red { background: #ef4444; }
+    .dot-yellow { background: #f59e0b; }
+    .dot-green { background: #10b981; }
 
     .terminal-title {
       font-family: 'Orbitron', monospace;
@@ -400,8 +282,8 @@
       color: #94a3b8;
       background: var(--bg-terminal);
       padding: 18px 20px;
-      min-height: 250px;
-      flex: 1;
+      min-height: 280px;
+      max-height: 460px;
       overflow-y: auto;
       text-align: left;
       white-space: pre-wrap;
@@ -423,7 +305,7 @@
     footer {
       width: 100%;
       text-align: center;
-      padding: 10px 0 0;
+      padding: 8px 0 16px;
       color: #64748b;
       font-size: 13px;
     }
@@ -432,25 +314,23 @@
       color: #cbd5e1;
     }
 
-    /* Responsive Breakpoint */
-    @media (max-width: 880px) {
-      .layout-grid {
-        grid-template-columns: 1fr;
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      body {
+        padding: 16px 12px;
       }
       .brand-title {
-        font-size: 32px;
+        font-size: 40px;
       }
-      .header-card {
-        text-align: center;
+      .brand-subtitle {
+        font-size: 16px;
       }
-      .badges-row {
-        justify-content: center;
+      .launch-btn {
+        font-size: 18px;
+        padding: 16px 24px;
       }
-      .logo-img {
-        width: 220px;
-      }
-      .avatar-img {
-        max-height: 380px;
+      #console {
+        min-height: 220px;
       }
     }
   </style>
@@ -465,66 +345,47 @@
 
 <body>
   <div class="main-wrapper">
-    <div class="layout-grid">
+    <!-- Header Card: Distinctive LET'S PLAY + Badges -->
+    <div class="header-card">
+      <h1 class="brand-title">LET'S PLAY</h1>
+      <p class="brand-subtitle">PS4 Exploit Host • PSFree & Lapse Engine</p>
       
-      <!-- LEFT COLUMN: Unified Frame (Logo + Avatar in ONE Frame) -->
-      <div class="left-col">
-        <div class="left-unified-card">
-          <div class="logo-box">
-            <img src="logo_transparent.png" alt="Let's Play Logo" class="logo-img" onerror="this.src='logo.png'">
-          </div>
-          <div class="avatar-wrapper">
-            <img src="gamer_avatar.png" alt="Gamer Avatar" class="avatar-img">
-          </div>
-        </div>
+      <div class="badges-row">
+        <span class="badge badge-primary">⚡ PS4 FW 7.00 - 9.60</span>
+        <span class="badge badge-success">🛡️ GoldHEN Ready</span>
+        <span class="badge badge-secondary">💾 Offline Cache</span>
       </div>
-
-      <!-- RIGHT COLUMN: Title & Details (Top) + Start Button + Console Logs (Bottom) -->
-      <div class="right-col">
-        <!-- Header Info Card -->
-        <div class="header-card">
-          <h1 class="brand-title">LET'S PLAY</h1>
-          <p class="brand-subtitle">PS4 Exploit Host • PSFree & Lapse Engine</p>
-          
-          <div class="badges-row">
-            <span class="badge badge-primary">⚡ PS4 FW 7.00 - 9.60</span>
-            <span class="badge badge-success">🛡️ GoldHEN Ready</span>
-            <span class="badge badge-secondary">💾 Offline Cache</span>
-          </div>
-        </div>
-
-        <!-- Action Button -->
-        <div class="action-container">
-          <button id="jailbreakBtn" class="launch-btn">
-            <span>🎮 Start Jailbreak</span>
-          </button>
-        </div>
-
-        <!-- Terminal Console Window (Vertical) -->
-        <div class="terminal-container">
-          <div class="terminal-header">
-            <div class="terminal-dots">
-              <span class="dot dot-red"></span>
-              <span class="dot dot-yellow"></span>
-              <span class="dot dot-green"></span>
-            </div>
-            <span class="terminal-title">EXPLOIT CONSOLE LOGS</span>
-            <div class="terminal-actions">
-              <button class="term-btn" onclick="clearConsoleLog()">Clear</button>
-              <button class="term-btn" onclick="copyConsoleLog()">Copy</button>
-            </div>
-          </div>
-          <pre id="console">[SYSTEM] Let's Play Host loaded and ready.
-[SYSTEM] Waiting for user trigger...</pre>
-        </div>
-
-        <!-- Footer -->
-        <footer>
-          <div><strong>LET'S PLAY HOST</strong> • Special Thanks to <strong>Ahmed Elattar</strong></div>
-        </footer>
-      </div>
-
     </div>
+
+    <!-- Action Button -->
+    <div class="action-container">
+      <button id="jailbreakBtn" class="launch-btn">
+        <span>🎮 Start Jailbreak</span>
+      </button>
+    </div>
+
+    <!-- Terminal Console Window -->
+    <div class="terminal-container">
+      <div class="terminal-header">
+        <div class="terminal-dots">
+          <span class="dot dot-red"></span>
+          <span class="dot dot-yellow"></span>
+          <span class="dot dot-green"></span>
+        </div>
+        <span class="terminal-title">EXPLOIT CONSOLE LOGS</span>
+        <div class="terminal-actions">
+          <button class="term-btn" onclick="clearConsoleLog()">Clear</button>
+          <button class="term-btn" onclick="copyConsoleLog()">Copy</button>
+        </div>
+      </div>
+      <pre id="console">[SYSTEM] Let's Play Host loaded and ready.
+[SYSTEM] Waiting for user trigger...</pre>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div><strong>LET'S PLAY HOST</strong> • Special Thanks to <strong>Ahmed Elattar</strong></div>
+    </footer>
   </div>
 
   <script>
@@ -536,11 +397,11 @@
     window.log = (msg, color = "#cccccc") => {
       let styledMsg = msg;
       if (color === "green") {
-        styledMsg = `<span style="color:#00ff88; font-weight:bold;">✔ ${msg}</span>`;
+        styledMsg = `<span style="color:#10b981; font-weight:bold;">✔ ${msg}</span>`;
       } else if (color === "red") {
-        styledMsg = `<span style="color:#ff3366; font-weight:bold;">✖ ${msg}</span>`;
+        styledMsg = `<span style="color:#ef4444; font-weight:bold;">✖ ${msg}</span>`;
       } else if (color === "yellow" || color === "#ffb703") {
-        styledMsg = `<span style="color:#ffb703; font-weight:bold;">⚠ ${msg}</span>`;
+        styledMsg = `<span style="color:#f59e0b; font-weight:bold;">⚠ ${msg}</span>`;
       } else if (color.startsWith("#00f0ff") || msg.includes("STAGE") || msg.includes("Starting")) {
         styledMsg = `<span style="color:#00f0ff; font-weight:600;">▶ ${msg}</span>`;
       } else {
