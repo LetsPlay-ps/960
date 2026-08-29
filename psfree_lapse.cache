@@ -1,0 +1,13 @@
+CACHE MANIFEST
+# Let's Play Host - PSFree & Lapse Cache
+
+cache.html
+index.html
+bundle.js
+payload.bin
+icon0.png
+logo.png
+logo_transparent.png
+
+NETWORK:
+*
